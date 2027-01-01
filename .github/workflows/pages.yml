@@ -1,0 +1,55 @@
+name: Deploy Yard Protocol to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Reassemble static site
+        run: |
+          mkdir -p _site
+          if [ -d "chunks" ] && ls chunks/site.tar.gz.b64.* >/dev/null 2>&1; then
+            cat chunks/site.tar.gz.b64.* | base64 -d > site.tar.gz
+            if [ -f "chunks/site.tar.gz.sha256" ]; then
+              sha256sum -c chunks/site.tar.gz.sha256
+            fi
+            tar -xzf site.tar.gz -C _site
+            rm -f site.tar.gz
+          else
+            echo "<h1>Yard Protocol - Deploying...</h1>" > _site/index.html
+          fi
+          touch _site/.nojekyll
+          ls -la _site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
