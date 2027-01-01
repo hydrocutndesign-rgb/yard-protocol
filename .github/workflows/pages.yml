@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "chunks/site.tar.gz.sha256"
+      - "delta/manifest.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -21,28 +22,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Reassemble static site
-        run: |
-          if [ ! -f "chunks/site.tar.gz.sha256" ]; then
-            echo "No site.tar.gz.sha256 yet; skipping."
-            exit 0
-          fi
-          mkdir -p _site
-          cat chunks/site.tar.gz.b64.* | base64 -d > site.tar.gz
-          sha256sum -c chunks/site.tar.gz.sha256
-          tar -xzf site.tar.gz -C _site
-          rm -f site.tar.gz
-          touch _site/.nojekyll
-          ls -la _site
-
+      - name: Reassemble and verify static site
+        run: python3 delta/build.py
       - name: Publish to gh-pages branch
         run: |
-          if [ ! -f "_site/index.html" ]; then
-            echo "Nothing to publish."
-            exit 0
-          fi
           cd _site
+          test -f index.html
           git init -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
