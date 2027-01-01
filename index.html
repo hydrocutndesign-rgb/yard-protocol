@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yard Protocol</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23101410'/><circle cx='8' cy='8' r='3' fill='%23d7b15a'/></svg>" />
+    <style>
+      html, body { margin: 0; background: #0b100e; color: #e7efe6; font-family: "Segoe UI", sans-serif; }
+      #hud, #start-screen, #pause-screen, #end-screen, #first-hint { display: none !important; }
+      body.booted #start-screen:not(.hidden) { display: grid !important; }
+      body.booted #hud:not(.hidden),
+      body.booted #pause-screen:not(.hidden),
+      body.booted #end-screen:not(.hidden) { display: grid !important; }
+      body.booted #hud:not(.hidden) { display: block !important; }
+      body.booted #first-hint:not(.hidden) { display: block !important; }
+      #file-warning { display: none; }
+      html.file-protocol #file-warning {
+        display: grid !important;
+        position: fixed;
+        inset: 0;
+        place-items: center;
+        background: #0b100e;
+        color: #e7efe6;
+        z-index: 20;
+        padding: 24px;
+      }
+      html.file-protocol #hud,
+      html.file-protocol #start-screen,
+      html.file-protocol #pause-screen,
+      html.file-protocol #end-screen,
+      html.file-protocol #first-hint { display: none !important; }
+      #file-warning .card {
+        width: min(520px, 100%);
+        background: rgba(10, 14, 12, 0.94);
+        border: 1px solid rgba(214, 232, 196, 0.28);
+        padding: 28px;
+      }
+      #file-warning h1 { margin: 0 0 10px; }
+      #file-warning p { line-height: 1.45; color: #b7c4b4; }
+    </style>
+    <script>
+      if (location.protocol === "file:") document.documentElement.classList.add("file-protocol");
+    </script>
+    <script type="module" crossorigin src="./assets/index-Cm8xjn1w.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dy2aGPwm.css">
+  </head>
+  <body>
+    <div id="file-warning">
+      <div class="card">
+        <h1>Yard Protocol needs a local server</h1>
+        <p>Opening index.html directly blocks the game scripts and assets, so the yard cannot load.</p>
+        <p>Use the launcher in this folder instead: <strong>Start Game (Windows).bat</strong> on Windows, <strong>start-game.command</strong> on Mac, or <strong>start-game.sh</strong> on Linux. Then keep that window open while you play.</p>
+      </div>
+    </div>
+    <canvas id="game"></canvas>
+
+    <div id="hud" class="hidden">
+      <div id="crosshair" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div id="hitmarker" aria-hidden="true"></div>
+      <div id="damage-vignette" aria-hidden="true"></div>
+      <div id="scope" class="hidden" aria-hidden="true">
+        <div class="scope-lens">
+          <div class="scope-cross-h"></div>
+          <div class="scope-cross-v"></div>
+          <div class="scope-dot"></div>
+          <div class="scope-mil scope-mil-h"></div>
+          <div class="scope-mil scope-mil-v"></div>
+        </div>
+      </div>
+
+      <div class="hud-top">
+        <div id="objective">Clear the yard</div>
+        <div id="enemy-count">Hostiles 7</div>
+      </div>
+      <div id="pad-status" class="hidden">Controller connected</div>
+      <div id="crouch-status" class="hidden">Crouched</div>
+      <div id="world-clock">Day  08:00</div>
+      <div id="weather-status">Clear</div>
+      <canvas id="minimap" width="148" height="148" aria-label="Minimap"></canvas>
+      <div id="rain-overlay" class="hidden" aria-hidden="true"></div>
+
+      <div id="mission" class="mission-panel hidden">
+        <div class="label">Side mission</div>
+        <div id="mission-title"></div>
+        <div id="mission-progress"></div>
+      </div>
+
+      <div id="interact-prompt" class="hidden"></div>
+      <div id="search-panel" class="hidden">
+        <div id="search-label">Searching</div>
+        <div class="bar"><div id="search-fill"></div></div>
+      </div>
+
+      <div id="inventory" class="hidden">
+        <div class="label">Inventory</div>
+        <div id="inventory-grid"></div>
+        <p class="inv-hint">I, Tab, or View to close · Arrows or D-pad select · G, Enter, or A uses the selected item · H or Y uses a health pack</p>
+      </div>
+
+      <div id="reward-popup" class="hidden">
+        <div class="label">Mission complete</div>
+        <div id="reward-title"></div>
+        <div id="reward-copy"></div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="vitals">
+          <div class="panel health-panel">
+            <div class="label">Health</div>
+            <div class="health-row">
+              <span id="health-value">200</span>
+              <span id="health-max">/ 200</span>
+              <div class="bar health-bar"><div id="health-fill"></div></div>
+            </div>
+          </div>
+          <div class="needs-row">
+            <div class="panel need-panel" id="food-panel">
+              <div class="need-head">
+                <span class="label">Food</span>
+                <span id="food-warn" class="need-warn hidden">LOW</span>
+              </div>
+              <div class="need-meter">
+                <span id="food-value">100</span>
+                <div class="bar need-bar"><div id="food-fill"></div></div>
+              </div>
+            </div>
+            <div class="panel need-panel" id="water-panel">
+              <div class="need-head">
+                <span class="label">Water</span>
+                <span id="water-warn" class="need-warn hidden">LOW</span>
+              </div>
+              <div class="need-meter">
+                <span id="water-value">100</span>
+                <div class="bar need-bar"><div id="water-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel ammo-panel">
+          <div class="weapon-slots">
+            <span id="slot-rifle" class="slot active">1 Rifle</span>
+            <span id="slot-dmr" class="slot">2 DMR</span>
+          </div>
+          <div class="label" id="weapon-name">AR-2 Rifle</div>
+          <div class="ammo-row">
+            <span id="ammo-mag">30</span>
+            <span class="ammo-sep">/</span>
+            <span id="ammo-reserve">120</span>
+          </div>
+          <div id="ads-hint">Right mouse / LT  Aim</div>
+          <div id="reload-hint" class="hidden">Reloading</div>
+        </div>
+      </div>
+
+      <div id="stash" class="hidden">
+        <div class="label">Stash</div>
+        <p class="inv-hint">Click an inventory item to store it. Click a stash item to take it. E closes.</p>
+        <div class="label">Inventory</div>
+        <div id="stash-inv" class="stash-grid"></div>
+        <div class="label">Chest</div>
+        <div id="stash-grid" class="stash-grid"></div>
+      </div>
+
+      <div id="fullmap" class="hidden">
+        <div class="label">Yard map</div>
+        <canvas id="fullmap-canvas" width="720" height="720"></canvas>
+        <p class="inv-hint">M or Esc closes · R3 on a controller</p>
+      </div>
+
+      <div id="toast" class="hidden"></div>
+    </div>
+
+    <div id="first-hint" class="hidden" role="status">E search · I inventory · M map · 2 DMR · Right mouse aim</div>
+
+    <div id="start-screen" class="overlay title-screen">
+      <div class="title-lockup">
+        <p class="eyebrow">Industrial yard</p>
+        <h1>Yard Protocol</h1>
+        <p class="lede">Clear the contested yard, search what the last crew left behind, and take the side jobs as they come up.</p>
+        <button id="start-btn" type="button" disabled>Start Game</button>
+        <p class="title-start-hint">Enter or click Start Game · Controller A / Start</p>
+        <p class="controls-hint">WASD move · Mouse look · 1 rifle · 2 DMR · Right mouse aim / scope · E search · I inventory · G eat or drink · M map</p>
+        <p id="load-status">Loading yard…</p>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+      <div class="card compact">
+        <h2>Paused</h2>
+        <p>Click to resume mouse look, or press Start on a controller.</p>
+        <button id="resume-btn" type="button">Resume</button>
+      </div>
+    </div>
+
+    <div id="end-screen" class="overlay hidden">
+      <div class="card compact">
+        <p class="eyebrow" id="end-eyebrow">Down</p>
+        <h2 id="end-title">You were killed</h2>
+        <p id="end-copy">The yard is still contested.</p>
+        <button id="restart-btn" type="button">Restart</button>
+      </div>
+    </div>
+
+  </body>
+</html>

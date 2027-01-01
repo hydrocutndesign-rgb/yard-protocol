@@ -1,0 +1,64 @@
+{
+  "missions": [
+    {
+      "id": "scavenge-crates",
+      "title": "Scavenge three ammo crates",
+      "description": "Search three ammo crates and take what you can before the yard closes in.",
+      "trigger": "loot_count",
+      "target": { "kind": "ammo", "count": 3 },
+      "reward": { "rifleAmmo": 30, "dmrAmmo": 8 },
+      "start": { "type": "auto" }
+    },
+    {
+      "id": "supply-drop",
+      "title": "Retrieve the supply drop",
+      "description": "A radio call puts a supply drop beside the far north building. Reach the drop.",
+      "trigger": "reach_location",
+      "target": { "x": 1.8, "z": -18.2, "radius": 3.4 },
+      "reward": {
+        "dmrAmmo": 12,
+        "item": { "id": "supply-manifest", "name": "Supply manifest", "kind": "misc", "amount": 1 }
+      },
+      "start": { "type": "note", "noteId": "radio-supply" }
+    },
+    {
+      "id": "clear-north",
+      "title": "Clear the north containers",
+      "description": "Two hostiles are holding the container row on the north side of the yard. Put them down.",
+      "trigger": "kill_count",
+      "target": { "tag": "north", "count": 2 },
+      "reward": { "rifleAmmo": 40, "healthPacks": 1 },
+      "start": { "type": "enter_area", "x": 0, "z": -14, "radius": 9 }
+    },
+    {
+      "id": "patrol-leader",
+      "title": "Eliminate the patrol leader",
+      "description": "The east patrol is being run by a marked leader. Take him out.",
+      "trigger": "kill_enemy",
+      "target": { "enemyId": "leader" },
+      "reward": { "dmrAmmo": 16, "healthPacks": 1 },
+      "start": { "type": "enter_area", "x": 12, "z": 0, "radius": 8 }
+    },
+    {
+      "id": "west-building",
+      "title": "Check the west building",
+      "description": "Move to the west service building and confirm the approach is clear.",
+      "trigger": "reach_location",
+      "target": { "x": -16.2, "z": 12.2, "radius": 3.6 },
+      "reward": { "healthPacks": 1, "rifleAmmo": 20 },
+      "start": { "type": "enter_area", "x": -12, "z": 8, "radius": 6.5 }
+    },
+    {
+      "id": "field-note",
+      "title": "Follow the field note",
+      "description": "A note from a looted crate points to the generator on the east pad. Get there and confirm it.",
+      "trigger": "reach_location",
+      "target": { "x": 13.8, "z": -6.2, "radius": 3.2 },
+      "reward": {
+        "dmrAmmo": 8,
+        "item": { "id": "keycard", "name": "Yard keycard", "kind": "misc", "amount": 1 }
+      },
+      "start": { "type": "note", "noteId": "note-generator" }
+    }
+  ]
+}

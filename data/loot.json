@@ -1,0 +1,170 @@
+{
+  "searchSeconds": 2.5,
+  "interactRange": 2.4,
+  "cancelMove": 1.15,
+  "bigHit": 5,
+  "containers": [
+    {
+      "id": "ammo-spawn",
+      "kind": "ammo",
+      "label": "ammo crate",
+      "model": "assets/polyhaven/models/ammo_box.glb",
+      "x": 1.9,
+      "z": 12.1,
+      "scale": 1.7,
+      "rot": 0.4,
+      "guaranteed": [{ "id": "rifle-ammo", "amount": 30 }, { "id": "health", "amount": 1 }, { "id": "soda", "amount": 1 }]
+    },
+    {
+      "id": "radio-spawn",
+      "kind": "supply",
+      "label": "supply crate",
+      "model": "assets/polyhaven/models/wooden_military_crate.glb",
+      "x": -1.6,
+      "z": 11.8,
+      "scale": 1.55,
+      "rot": -0.3,
+      "guaranteed": [{ "id": "radio", "noteId": "radio-supply", "amount": 1 }]
+    },
+    {
+      "id": "bag-spawn",
+      "kind": "bag",
+      "label": "field bag",
+      "model": "assets/polyhaven/models/cement_bag.glb",
+      "x": 3.6,
+      "z": 12.4,
+      "scale": 1.55,
+      "rot": 0.7,
+      "guaranteed": [{ "id": "dmr-ammo", "amount": 8 }, { "id": "energy-bar", "amount": 1 }, { "id": "water-bottle", "amount": 1 }]
+    },
+    {
+      "id": "ammo-pad",
+      "kind": "ammo",
+      "label": "ammo crate",
+      "model": "assets/polyhaven/models/ammo_box.glb",
+      "x": 0.2,
+      "z": 6.4,
+      "scale": 1.65,
+      "rot": -0.2,
+      "table": "ammo"
+    },
+    {
+      "id": "ammo-north",
+      "kind": "ammo",
+      "label": "ammo crate",
+      "model": "assets/polyhaven/models/ammo_box.glb",
+      "x": -2.2,
+      "z": -15.8,
+      "scale": 1.7,
+      "rot": 0.8,
+      "table": "ammo"
+    },
+    {
+      "id": "crate-east",
+      "kind": "supply",
+      "label": "supply crate",
+      "model": "assets/polyhaven/models/plastic_crate_01.glb",
+      "x": 14.4,
+      "z": 4.2,
+      "scale": 1.45,
+      "rot": 1.2,
+      "table": "supply",
+      "guaranteed": [{ "id": "water-bottle", "amount": 1 }, { "id": "energy-bar", "amount": 1 }]
+    },
+    {
+      "id": "crate-west",
+      "kind": "supply",
+      "label": "supply crate",
+      "model": "assets/kenney/factory/box-wide.glb",
+      "x": -15.2,
+      "z": 6.4,
+      "scale": 1.15,
+      "rot": 0.2,
+      "table": "supply",
+      "guaranteed": [{ "id": "canned-food", "amount": 1 }, { "id": "soda", "amount": 1 }]
+    },
+    {
+      "id": "drop-crate",
+      "kind": "supply",
+      "label": "supply drop",
+      "model": "assets/polyhaven/models/old_military_crate.glb",
+      "x": 1.8,
+      "z": -18.2,
+      "scale": 2.2,
+      "rot": 0.15,
+      "table": "supply",
+      "guaranteed": [{ "id": "canned-food", "amount": 1 }, { "id": "water-bottle", "amount": 1 }]
+    },
+    {
+      "id": "bag-east",
+      "kind": "bag",
+      "label": "field bag",
+      "model": "assets/polyhaven/models/cement_bag.glb",
+      "x": 11.6,
+      "z": -4.6,
+      "scale": 1.5,
+      "rot": -0.4,
+      "table": "bag",
+      "guaranteed": [{ "id": "energy-bar", "amount": 1 }, { "id": "soda", "amount": 1 }]
+    },
+    {
+      "id": "crate-note",
+      "kind": "supply",
+      "label": "supply crate",
+      "model": "assets/kenney/factory/box-small.glb",
+      "x": 8.4,
+      "z": 9.6,
+      "scale": 1.2,
+      "rot": 0.5,
+      "guaranteed": [{ "id": "note", "noteId": "note-generator", "amount": 1 }, { "id": "health", "amount": 1 }, { "id": "canned-food", "amount": 1 }]
+    }
+  ],
+  "tables": {
+    "ammo": [
+      { "id": "rifle-ammo", "weight": 6, "amount": 30 },
+      { "id": "dmr-ammo", "weight": 4, "amount": 8 },
+      { "id": "health", "weight": 3, "amount": 1 },
+      { "id": "melee", "weight": 1, "amount": 1 },
+      { "id": "keycard", "weight": 1, "amount": 1 },
+      { "id": "energy-bar", "weight": 3, "amount": 1 },
+      { "id": "soda", "weight": 3, "amount": 1 }
+    ],
+    "supply": [
+      { "id": "rifle-ammo", "weight": 4, "amount": 20 },
+      { "id": "dmr-ammo", "weight": 3, "amount": 8 },
+      { "id": "health", "weight": 4, "amount": 1 },
+      { "id": "melee", "weight": 2, "amount": 1 },
+      { "id": "keycard", "weight": 2, "amount": 1 },
+      { "id": "note", "weight": 1, "noteId": "note-generator", "amount": 1 },
+      { "id": "canned-food", "weight": 4, "amount": 1 },
+      { "id": "water-bottle", "weight": 4, "amount": 1 },
+      { "id": "energy-bar", "weight": 3, "amount": 1 },
+      { "id": "soda", "weight": 3, "amount": 1 }
+    ],
+    "bag": [
+      { "id": "health", "weight": 4, "amount": 1 },
+      { "id": "rifle-ammo", "weight": 3, "amount": 15 },
+      { "id": "dmr-ammo", "weight": 3, "amount": 4 },
+      { "id": "melee", "weight": 2, "amount": 1 },
+      { "id": "keycard", "weight": 1, "amount": 1 },
+      { "id": "energy-bar", "weight": 4, "amount": 1 },
+      { "id": "canned-food", "weight": 3, "amount": 1 },
+      { "id": "water-bottle", "weight": 3, "amount": 1 },
+      { "id": "soda", "weight": 3, "amount": 1 }
+    ]
+  },
+  "items": {
+    "rifle-ammo": { "name": "Rifle ammo", "kind": "ammo", "weapon": "rifle", "stack": false },
+    "dmr-ammo": { "name": "DMR ammo", "kind": "ammo", "weapon": "dmr", "stack": false },
+    "health": { "name": "Health pack", "kind": "health", "stack": true, "maxStack": 5, "heal": 40 },
+    "melee": { "name": "Pipe wrench", "kind": "melee", "stack": false },
+    "keycard": { "name": "Yard keycard", "kind": "misc", "stack": false },
+    "radio": { "name": "Radio handset", "kind": "note", "stack": false },
+    "note": { "name": "Field note", "kind": "note", "stack": false },
+    "supply-manifest": { "name": "Supply manifest", "kind": "misc", "stack": false },
+    "canned-food": { "name": "Canned food", "kind": "food", "stack": true, "maxStack": 5, "food": 42 },
+    "energy-bar": { "name": "Energy bar", "kind": "food", "stack": true, "maxStack": 5, "food": 22 },
+    "water-bottle": { "name": "Water bottle", "kind": "drink", "stack": true, "maxStack": 5, "water": 48 },
+    "soda": { "name": "Soda", "kind": "drink", "stack": true, "maxStack": 5, "water": 26, "food": 8 }
+  }
+}
